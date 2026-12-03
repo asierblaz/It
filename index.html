@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tests IT Txartela</title>
+<style>
+:root{--azul:#1f4e79;--azul2:#2e75b6;--fondo:#eef2f7;--borde:#c9d3df;--excel:#1e7145;--word:#2b579a;--mute:#5a6b7d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:#1b2430;font:16px/1.5 "Segoe UI",Tahoma,Arial,sans-serif}
+header{background:var(--azul);color:#fff;padding:28px 20px}
+header h1{margin:0 0 4px;font-size:28px}
+header p{margin:0;opacity:.85}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+section{background:#fff;border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+section h2{margin:0;padding:14px 18px;color:#fff;font-size:20px}
+.excel h2{background:var(--excel)}.word h2{background:var(--word)}
+h3{margin:18px 18px 0;font-size:16px}
+section p{margin:4px 18px 0;color:var(--mute);font-size:14px}
+.temario{display:flex;align-items:center;justify-content:space-between;margin:16px 18px 0;min-height:52px;padding:12px 16px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600}
+.excel .temario{background:var(--excel)}.word .temario{background:var(--word)}
+.temario:focus-visible{outline:3px solid var(--azul2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding:12px 18px 6px}
+.grid:last-child{padding-bottom:20px}
+.grid a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 14px;border:1px solid var(--borde);border-radius:8px;text-decoration:none;color:inherit;font-weight:600;background:#fafcff}
+.grid a:hover,.grid a:focus-visible{border-color:var(--azul2);outline:2px solid var(--azul2)}
+.grid a span{font-weight:400;font-size:13px;color:var(--mute)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 30px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tests IT Txartela</h1>
+  <p>Excel 2010 básico y Word 2010 avanzado · temario en diapositivas, tests de la demo y fichas de la recopilación</p>
+</header>
+<div class="wrap">
+  <section class="excel">
+    <h2>Excel 2010 básico</h2>
+    <a class="temario" href="IT/Temario_Excel_2010_basico.html">Temario completo en diapositivas <span>›</span></a>
+    <h3>Tests de la demo</h3>
+    <p>190 preguntas: simulación con clic, imagen y tipo test. Aprobado con el 75 %.</p>
+    <div class="grid" id="exDemo"></div>
+    <h3>Fichas de la recopilación</h3>
+    <p>195 preguntas del foro que no salen en la demo. Piensa, mira la respuesta y marca si la sabías.</p>
+    <div class="grid" id="exRec"></div>
+  </section>
+  <section class="word">
+    <h2>Word 2010 avanzado</h2>
+    <a class="temario" href="IT/Temario_Word_2010_avanzado.html">Temario completo en diapositivas <span>›</span></a>
+    <h3>Tests de la demo</h3>
+    <p>193 preguntas: simulación con clic, imagen y tipo test. Aprobado con el 75 %.</p>
+    <div class="grid" id="wdDemo"></div>
+    <h3>Fichas de la recopilación</h3>
+    <p>145 preguntas del foro que no salen en la demo. Piensa, mira la respuesta y marca si la sabías.</p>
+    <div class="grid" id="wdRec"></div>
+  </section>
+</div>
+<footer>Material de las demos y recopilaciones de SOS IT Txartela. Uso privado para estudio.</footer>
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const mk=(id,pref,kind,n,label)=>{document.getElementById(id).innerHTML=Array.from({length:n},(_,i)=>
+  `<a href="IT/${pref}_${kind}_${pad(i+1)}.html">${label} ${i+1}<span>›</span></a>`).join('')};
+mk('exDemo','Excel_2010_basico','Test',10,'Test');
+mk('exRec','Excel_2010_basico','Recopilacion',10,'Ficha');
+mk('wdDemo','Word_2010_avanzado','Test',10,'Test');
+mk('wdRec','Word_2010_avanzado','Recopilacion',7,'Ficha');
+}
+</script>
+</body>
+</html>
